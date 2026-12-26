@@ -1,0 +1,5 @@
+SMN01|1|Semen Portland 40kg|Semen serbaguna untuk pondasi dan beton|65000.00|40
+BSI01|2|Besi Beton 10mm|Besi beton ulir panjang 12 meter|78000.00|40
+CAT01|3|Cat Tembok Putih 5kg|Cat interior matte tahan noda|125000.00|25
+PIP01|4|Pipa PVC 3/4 Inch|Pipa saluran air panjang 4 meter|32000.00|60
+ALT01|5|Palu Kambing 16oz|Palu besi gagang karet anti slip|45000.00|15

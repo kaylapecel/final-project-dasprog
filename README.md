@@ -1,60 +1,81 @@
-Sistem Manajemen Inventory Toko Bangunan
+# Aplikasi Manajemen Inventory Toko Bangunan
 
-Aplikasi konsol berbasis bahasa C untuk mengelola data inventaris toko bangunan. Aplikasi ini mendukung operasi CRUD (Tambah, Ubah, Hapus, Tampilkan) dengan pengelompokan ke dalam 5 kategori barang, navigasi menu menggunakan tombol panah maupun hotkey, serta penyimpanan data permanen ke dalam file teks (`inventory.txt`).
+Final Project Dasar Pemrograman (C) — **Kayla Azzahra Raharjo**
 
-## Daftar File & Fungsinya
-* **`main.c`** — Kode sumber utama program yang berisi struktur data `Item`, fungsi baca/simpan file (`loadFromFile` & `saveToFile`), logika CRUD (`tambahData`, `ubahData`, `hapusData`, `tampilkanData`), dan antarmuka navigasi menu utama.
-* **`inventory.txt`** — File penyimpanan data inventaris dalam format teks agar data tetap tersimpan meskipun aplikasi ditutup.
-* **`README.md`** — Dokumentasi singkat mengenai aplikasi, struktur file, format data, dan panduan penggunaan.
+## Tentang Aplikasi
 
-## Format Isi File Data (`inventory.txt`)
-Setiap baris merepresentasikan satu barang dengan pemisah karakter pipe (`|`):
+Aplikasi yang menggunakan bahasa C untuk pencatatan dan pengelolaan stok barang toko bangunan. Semua data disimpan secara permanen ke dalam file teks (`inventory.txt`) sehingga perubahan tidak hilang ketika aplikasi ditutup.
+
+### Fitur Utama
+- **Pengelompokan Barang**: Mendukung 5 kategori material bangunan.
+- **Operasi CRUD Lengkap**: Tambah barang baru, perbarui data, hapus barang dengan konfirmasi, dan tampilkan daftar barang per kategori.
+- **Navigasi Ganda**: Menu dapat dipilih menggunakan tombol **Panah Atas/Bawah + Enter** maupun **hotkey** (`T`, `U`, `H`, `I`, `K`).
+- **Penyimpanan Persisten**: Data otomatis dimuat saat program dibuka dan disimpan ulang setiap kali ada perubahan.
+
+## Struktur & Fungsi File
+
+| Nama File | Peran dalam Program |
+| :--- | :--- |
+| `main.c` | Kode sumber utama (struktur `Item`, pembacaan/penulisan file, validasi input, navigasi menu, dan fungsi CRUD). |
+| `inventory.txt` | Media penyimpanan data barang dalam format teks dengan pemisah `|`. |
+| `README.md` | Dokumentasi singkat terkait fitur, struktur file, format data, dan cara penggunaan aplikasi. |
+
+## Format Penyimpanan Data (`inventory.txt`)
+
+Setiap baris mewakili **satu barang** yang dipisahkan oleh karakter pipe (`|`) dengan urutan:
+
 ```text
 kode|kategori|nama|deskripsi|harga|stok
+```
 
-kode: Kode unik barang (contoh: SMN01)
+Contoh isi satu baris:
 
-kategori: Angka 1–5 yang merujuk pada kelompok barang:
+```text
+SMN01|1|Semen Portland 40kg|Semen serbaguna untuk pondasi dan beton|65000.00|50
+```
 
-Semen & Perekat
+Keterangan field:
+- `kode`: ID unik barang (contoh: `SMN01`, `BSI01`).
+- `kategori`: Nomor kelompok barang (`1`–`5`).
+- `nama`: Nama barang.
+- `deskripsi`: Penjelasan singkat mengenai barang.
+- `harga`: Harga barang dalam Rupiah.
+- `stok`: Jumlah stok barang yang tersedia.
 
-Besi & Baja
+Daftar kode kelompok (`kategori`):
 
-Cat & Finishing
+| Kode | Nama Kelompok |
+| :---: | :--- |
+| `1` | Semen & Perekat |
+| `2` | Besi & Baja |
+| `3` | Cat & Finishing |
+| `4` | Pipa & Sanitasi |
+| `5` | Alat & Perlengkapan |
 
-Pipa & Sanitasi
+> Jika `inventory.txt` belum tersedia saat program pertama kali dijalankan, file akan dibuat otomatis ketika data disimpan.
 
-Alat & Perlengkapan
+## Panduan Penggunaan
 
-nama: Nama barang
+### 1. Kompilasi Program
+Pastikan compiler GCC sudah terpasang. Buka **Command Prompt (CMD)** di dalam folder proyek, lalu jalankan:
 
-deskripsi: Keterangan singkat barang
-
-harga: Harga barang dalam Rupiah
-
-stok: Jumlah stok barang tersedia
-
-Cara Kompilasi & Menjalankan Aplikasi (Windows)
-Buka Command Prompt (CMD) di dalam folder proyek.
-
-Kompilasi file main.c:
-
-DOS
+```text
 gcc -Wall -Wextra main.c -o inventory.exe
-Jalankan aplikasi:
+```
 
-DOS
+### 2. Menjalankan Aplikasi
+Pastikan `inventory.exe` dan `inventory.txt` berada di direktori yang sama, lalu jalankan lewat CMD:
+
+```text
 inventory.exe
+```
 
-Cara Menggunakan Menu:
-Gunakan tombol Panah Atas / Bawah lalu tekan Enter, atau tekan langsung huruf hotkey:
+### 3. Daftar Menu & Perintah
 
-T — Tambah Data: Memilih kelompok (1–5), lalu mengisi kode unik, nama, deskripsi, harga, dan stok barang.
-
-U — Ubah Data: Memasukkan kode barang, lalu memilih bagian yang ingin diperbarui (nama, deskripsi, harga, kelompok, stok, atau semua).
-
-H — Hapus Data: Memasukkan kode barang dan mengonfirmasi penghapusan (y/n).
-
-I — Tampilkan Data: Menampilkan seluruh daftar barang dikelompokkan berdasarkan kategori 1–5.
-
-K — Keluar: Menyimpan perubahan terakhir ke inventory.txt dan menutup aplikasi.
+| Menu | Hotkey | Keterangan |
+| :--- | :---: | :--- |
+| `(T)ambah Data` | `T` | Menambahkan barang baru (pilih kategori `1`–`5`, isi kode unik, nama, deskripsi, harga, dan stok). |
+| `(U)bah Data` | `U` | Mencari barang berdasarkan kode, lalu memilih field yang ingin diubah (`1`–`5`), ubah semua (`6`), atau batal (`0`). |
+| `(H)apus Data` | `H` | Menghapus barang berdasarkan kode dengan konfirmasi `y`/`n`. |
+| `Tampi(I)kan Data` | `I` | Menampilkan seluruh data barang yang sudah dikelompokkan ke kategori `1`–`5`. |
+| `(K)eluar` | `K` | Menyimpan data terbaru ke `inventory.txt` dan menutup program. |

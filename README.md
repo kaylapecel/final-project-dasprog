@@ -17,6 +17,7 @@ Aplikasi yang menggunakan bahasa C untuk pencatatan dan pengelolaan stok barang 
 | Nama File | Peran dalam Program |
 | :--- | :--- |
 | `main.c` | Kode sumber utama (struktur `Item`, pembacaan/penulisan file, validasi input, navigasi menu, dan fungsi CRUD). |
+| `inventory.exe` | File executable hasil kompilasi untuk Windows, siap dijalankan langsung lewat CMD. |
 | `inventory.txt` | Media penyimpanan data barang dalam format teks dengan pemisah `|`. |
 | `README.md` | Dokumentasi singkat terkait fitur, struktur file, format data, dan cara penggunaan aplikasi. |
 

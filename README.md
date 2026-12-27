@@ -1,6 +1,6 @@
 # Aplikasi Manajemen Inventory Toko Bangunan
 
-Final Project Dasar Pemrograman (C) — **Kayla Azzahra Raharjo**
+Final Project Dasar Pemrograman (C) — **Kayla Azzahra Raharjo** 5025261163
 
 ## Tentang Aplikasi
 
